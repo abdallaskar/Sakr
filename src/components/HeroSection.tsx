@@ -87,7 +87,8 @@ export function HeroSection() {
                 {
                   icon: ArrowDown,
                   href:
-                    'https://drive.google.com/uc?export=download&id=1x9JqI54E4VDusbk7VOEeMEIg93ZH4UGI',
+                    'https://drive.google.com/file/d/1Z--6LJtX2S90POn0ZpxdRLi3-cl-j3eA/view?usp=sharing',
+                  // 'https://drive.google.com/uc?export=download&id=1x9JqI54E4VDusbk7VOEeMEIg93ZH4UGI',
                 },
               ].map(({ icon: Icon, href }, index) => (
                 <motion.a
