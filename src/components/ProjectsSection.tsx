@@ -6,13 +6,23 @@ import { Button } from './ui/button'
 import { ExternalLink, Github } from 'lucide-react'
 import { ImageWithFallback } from './figma/ImageWithFallback'
 
+interface Project {
+  title: string
+  description: string
+  image: string
+  technologies: string[]
+  github: string
+  live?: string
+  featured: boolean
+}
+
 export function ProjectsSection() {
-  const projects = [
+  const projects: Project[] = [
     {
       title: 'Daf3a – Career Development Platform',
       description:
         'A full-featured Ed-tech platform connecting students with mentors via 1:1 sessions and workshops. Includes real-time chat, AI-based mentor recommendations, video calls, Stripe payments, admin dashboard, calendar-based booking, and responsive UI.',
-      image: '/Daf3a.jpg', // <-- replace with real screenshot
+      image: '/Daf3a.jpg',
       technologies: ['MERN', 'Stripe', 'Socket.io', 'WebRTC', 'TailwindCSS'],
       github: 'https://github.com/abdallaskar/Daf3a',
       live: 'https://daf3a.vercel.app',
@@ -21,7 +31,7 @@ export function ProjectsSection() {
     {
       title: 'SakrRestaurant – Full-Stack Restaurant App',
       description:
-        'Developed a responsive restaurant web app using React, TailwindCSS, and JSON Server with authentication(via json- server - auth), cart system, filtering, and a full admin CRUD dashboard.Tech Stack: React, React Router, TailwindCSS, DaisyUI, JSON Server, json - server - auth.',
+        'Developed a responsive restaurant web app using React, TailwindCSS, and JSON Server with authentication (via json-server-auth), cart system, filtering, and a full admin CRUD dashboard.',
       image: '/Resturnt.jpg',
       technologies: ['React', 'TailwindCSS', 'DaisyUI', 'JSON Server', 'json-server-auth'],
       github: 'https://github.com/abdallaskar/sakrResturnt',
@@ -29,11 +39,20 @@ export function ProjectsSection() {
       featured: true,
     },
     {
+      title: 'GameHaven – Game Store REST API',
+      description:
+        'Built a production-grade backend for a digital game marketplace with authentication, catalog browsing, cart, orders, and admin CRUD. Implemented role-based access control and secure file uploads.',
+      image: '/GameHaven.jpg',
+      technologies: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'JWT', 'Multer', 'AJV'],
+      github: 'https://github.com/abdallaskar/GameHaven-Game_Store_REST_API',
+      featured: false,
+    },
+    {
       title: 'SocialApp – Social Media Platform',
       description:
-        'A modern social media app with JWT auth, post creation/editing, image upload, and secure API routes.',
+        'Developed a social media web application featuring user authentication and secure API routes, achieving 150 registered users within the first six weeks without any marketing spend.',
       image: '/SocialApp.jpg',
-      technologies: ['React', 'Express', 'MongoDB', 'JWT', 'TailwindCSS'],
+      technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT', 'Tailwind CSS'],
       github: 'https://github.com/abdallaskar/SocialApp',
       live: 'https://social-app-gamma-nine.vercel.app',
       featured: false,
@@ -66,7 +85,6 @@ export function ProjectsSection() {
       live: 'https://abdallaskar.github.io/Sakr_portfolio',
       featured: false,
     },
-
     {
       title: 'Know Today’s Weather',
       description: 'Weather forecast app with location-based search and responsive UI.',
@@ -91,7 +109,7 @@ export function ProjectsSection() {
   const otherProjects = projects.filter((p) => !p.featured)
 
   return (
-    <section id="projects" className="py-20 bg-gray-900">
+    <section id="projects" className="py-20 bg-black">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -101,7 +119,7 @@ export function ProjectsSection() {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl text-white mb-6">Featured Projects</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-emerald-400 to-blue-400 mx-auto"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-purple-400 to-pink-400 mx-auto"></div>
           <p className="text-gray-400 mt-6 max-w-2xl mx-auto">
             Here are some of my recent projects that showcase my skills and passion for web development
           </p>
@@ -117,7 +135,7 @@ export function ProjectsSection() {
               transition={{ delay: index * 0.2, duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <Card className="group bg-black/50 border-white/10 overflow-hidden hover:border-emerald-500/50 transition-all duration-500">
+              <Card className="group bg-gray-900/50 border-white/10 overflow-hidden hover:border-emerald-500/50 transition-all duration-500 h-full">
                 <div className="relative overflow-hidden">
                   <ImageWithFallback
                     src={project.image}
@@ -128,6 +146,8 @@ export function ProjectsSection() {
                   <div className="absolute top-4 right-4 flex space-x-2">
                     <motion.a
                       target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.title} GitHub repository`}
                       href={project.github}
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.95 }}
@@ -135,15 +155,19 @@ export function ProjectsSection() {
                     >
                       <Github className="w-5 h-5" />
                     </motion.a>
-                    <motion.a
-                      target="_blank"
-                      href={project.live}
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="w-10 h-10 bg-black/70 rounded-full flex items-center justify-center text-white hover:bg-emerald-500 transition-all duration-300"
-                    >
-                      <ExternalLink className="w-5 h-5" />
-                    </motion.a>
+                    {project.live && (
+                      <motion.a
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.title} live demo`}
+                        href={project.live}
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.95 }}
+                        className="w-10 h-10 bg-black/70 rounded-full flex items-center justify-center text-white hover:bg-emerald-500 transition-all duration-300"
+                      >
+                        <ExternalLink className="w-5 h-5" />
+                      </motion.a>
+                    )}
                   </div>
                 </div>
 
@@ -190,7 +214,7 @@ export function ProjectsSection() {
               transition={{ delay: index * 0.1, duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <Card className="group bg-black/30 border-white/10 hover:border-white/30 transition-all duration-300 h-full">
+              <Card className="group bg-gray-900/50 border-white/10 hover:border-white/30 transition-all duration-300 h-full">
                 <div className="relative overflow-hidden">
                   <ImageWithFallback
                     src={project.image}
@@ -201,18 +225,24 @@ export function ProjectsSection() {
                   <div className="absolute top-3 right-3 flex space-x-2">
                     <a
                       target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.title} GitHub repository`}
                       href={project.github}
                       className="w-8 h-8 bg-black/70 rounded-full flex items-center justify-center text-white hover:bg-emerald-500 transition-all duration-300"
                     >
                       <Github className="w-4 h-4" />
                     </a>
-                    <a
-                      target="_blank"
-                      href={project.live}
-                      className="w-8 h-8 bg-black/70 rounded-full flex items-center justify-center text-white hover:bg-emerald-500 transition-all duration-300"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
+                    {project.live && (
+                      <a
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.title} live demo`}
+                        href={project.live}
+                        className="w-8 h-8 bg-black/70 rounded-full flex items-center justify-center text-white hover:bg-emerald-500 transition-all duration-300"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    )}
                   </div>
                 </div>
 
@@ -220,11 +250,11 @@ export function ProjectsSection() {
                   <h4 className="text-lg text-white mb-2 group-hover:text-emerald-400 transition-colors duration-300">
                     {project.title}
                   </h4>
-                  <p className="text-gray-400 text-sm mb-3 line-clamp-3">
+                  <p className="text-gray-400 text-sm mb-3 leading-relaxed">
                     {project.description}
                   </p>
-                  <div className="flex flex-wrap gap-1">
-                    {project.technologies.slice(0, 3).map((tech) => (
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.technologies.map((tech) => (
                       <span
                         key={tech}
                         className="px-2 py-1 bg-gray-700 text-gray-300 rounded text-xs"

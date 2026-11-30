@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react'
 import { Card } from './ui/card'
-import { Code, Coffee, Lightbulb, Users } from 'lucide-react'
+import { Code, Lightbulb, Server, Users } from 'lucide-react'
 
 export function AboutSection() {
   const features = [
@@ -10,25 +10,25 @@ export function AboutSection() {
       icon: Code,
       title: 'Full-Stack Development',
       description:
-        'Building scalable applications with React, Node.js, Express, and MongoDB while ensuring clean and maintainable code.'
+        'Building scalable web applications and RESTful APIs with React, TypeScript, Node.js, Express, Java, and Spring Boot.'
     },
     {
       icon: Lightbulb,
       title: 'Engineering Background',
       description:
-        'Graduated with a B.Sc. in Systems and Computer Engineering, blending analytical thinking with practical software skills.'
+        'B.Sc. in Systems & Computer Engineering (Al-Azhar University, Ranked 6th with Honors), blending system design with clean code practices.'
     },
     {
       icon: Users,
-      title: 'Collaboration & Projects',
+      title: 'Enterprise & Mentorship',
       description:
-        'Worked with teams on real-world projects during ITI and graduation, including booking systems, task managers, and e-commerce apps.'
+        'Full-Stack Engineer at EPS and Teaching Assistant at Digilians (MCIT), delivering enterprise systems and mentoring developers.'
     },
     {
-      icon: Coffee,
-      title: 'Passion & Dedication',
+      icon: Server,
+      title: 'Architecture & DevOps',
       description:
-        'Driven by curiosity and problem-solving — coding late at night, contributing to GitHub, or learning new technologies.'
+        'Experienced in Modular Monolith design, SQL Server & Redis caching, Nginx reverse proxy deployments, and AI-assisted workflows.'
     }
   ]
 
@@ -57,34 +57,38 @@ export function AboutSection() {
             className="space-y-6"
           >
             <h3 className="text-2xl text-white mb-4">
-              Passionate MERN Stack Developer with an Engineering Foundation
+              Software Engineer | MERN Stack & Spring Boot Developer
             </h3>
             <p className="text-gray-300 leading-relaxed">
-              Hi, I’m <span className="text-emerald-400 font-semibold">Abdalla Mahmoud</span>,
-              a junior full-stack developer specialized in the MERN stack. I hold a
-              <span className="text-blue-400 font-semibold"> B.Sc. in Systems and Computer Engineering</span>,
-              where I developed strong problem-solving skills and a solid understanding of software fundamentals.
+              Hi, I'm <span className="text-emerald-400 font-semibold">Abdalla Mahmoud</span>,
+              a Software Engineer specializing in full-stack web development using{' '}
+              <span className="text-emerald-400">React, TypeScript, Node.js, Express.js, Java, and Spring Boot</span>.
+              I hold a <span className="text-blue-400 font-semibold">B.Sc. in Systems and Computer Engineering</span> from
+              Al-Azhar University (Graduated 2023 with Excellence and Honors, Ranked 6th).
             </p>
             <p className="text-gray-300 leading-relaxed">
-              After graduation, I completed the <span className="text-emerald-400">Intensive Training Program (MERN Stack)</span>
-              at ITI Mansoura branch. During this journey, I built several real-world projects, including booking platforms,
-              task managers, and e-commerce applications.
+              Currently, I work as a <span className="text-emerald-400 font-semibold">Full-Stack Engineer at Electric Power Systems (EPS)</span>,
+              where I architect modular monolith backends (<span className="text-emerald-400">Spring Boot, Spring Modulith</span>) and
+              React/TypeScript frontends for enterprise project tracking, build production REST APIs backed by{' '}
+              <span className="text-blue-400">SQL Server</span>, optimize dashboard analytics with{' '}
+              <span className="text-blue-400">Redis caching</span>, and manage production deployments using NSSM and Nginx.
             </p>
             <p className="text-gray-300 leading-relaxed">
-              Before joining ITI, I completed the <span className="text-emerald-400">Valeo Techie Degree</span> and trained as a <span className="text-emerald-400">Siemens EDA Trainee</span>,
-              where I gained hands-on experience in C/Embedded C, hardware–software integration, requirements management, and automotive software testing techniques.
-            </p>
-
-
-            <p className="text-gray-300 leading-relaxed">
-              My strength lies in building interactive frontends with <span className="text-emerald-400">React</span> and
-              robust backends with <span className="text-emerald-400">Node.js, Express, and MongoDB</span>. I also integrate
-              payment systems with <span className="text-blue-400">Stripe</span> and use modern tools like TailwindCSS, Vite,
-              and Radix UI.
+              Alongside my engineering role, I serve as a{' '}
+              <span className="text-emerald-400">Teaching Assistant (Software Track) at Digilians (MCIT)</span> and previously worked as a{' '}
+              <span className="text-emerald-400">MERN Stack Instructor at TCSC – Arab Open University</span>,
+              mentoring students through coding workshops and real-world full-stack web applications.
             </p>
             <p className="text-gray-300 leading-relaxed">
-              Currently, I’m open to work opportunities in Egypt and Europe, eager to join a team where I can contribute,
-              grow, and build impactful applications.
+              Previously, I completed the <span className="text-emerald-400">Intensive Training Program (MERN Stack Track)</span> at ITI
+              Mansoura Branch, the <span className="text-emerald-400">Valeo Techie Degree</span>, and trained at{' '}
+              <span className="text-emerald-400">Siemens EDA</span>, building a strong foundation from C/Embedded C and software testing
+              to modern cloud-ready web platforms.
+            </p>
+            <p className="text-gray-300 leading-relaxed">
+              My strength lies in clean software architecture, scalable RESTful APIs, relational and NoSQL database optimization (
+              <span className="text-blue-400">SQL Server, Redis, MongoDB</span>), and AI-assisted engineering workflows using{' '}
+              <span className="text-emerald-400">Custom Agent Skills and MCP integrations</span>.
             </p>
 
             {/* Soft Skills */}

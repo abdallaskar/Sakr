@@ -47,7 +47,7 @@ export function Navigation() {
 
           {/* Nav Links */}
           <div className="hidden md:flex items-center space-x-8">
-            {['home', 'about', 'skills', 'projects', 'contact'].map(
+            {['home', 'about', 'experience', 'skills', 'projects', 'contact'].map(
               (item, index) => (
                 <motion.button
                   key={item}

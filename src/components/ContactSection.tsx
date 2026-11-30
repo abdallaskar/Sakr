@@ -50,8 +50,8 @@ export function ContactSection() {
     {
       icon: Mail,
       label: 'Email',
-      value: 'abdallaskar2000@gmail.com',
-      href: 'mailto:abdallaskar2000@gmail.com'
+      value: 'abdalla.sakr.me@gmail.com',
+      href: 'mailto:abdalla.sakr.me@gmail.com'
     },
     {
       icon: Phone,
@@ -68,21 +68,21 @@ export function ContactSection() {
   ]
 
   const socialLinks = [
-    { icon: Github, href: 'https://github.com/abdallaskar', label: 'GitHub' },
-    { icon: Linkedin, href: 'https://www.linkedin.com/in/abdalla-mahmoud-sakr', label: 'LinkedIn' },
-    { icon: Twitter, href: 'https://x.com/AbdallaSkar', label: 'Twitter' },
-    { icon: Youtube, href: 'https://www.youtube.com/@Abdalla_Sakr', label: 'YouTube' },
-    { icon: Facebook, href: 'https://www.facebook.com/abdall.saar?locale=ar_AR', label: 'Facebook' },
+    { icon: Github, href: 'https://github.com/abdallaskar', label: 'GitHub', external: true },
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/abdalla-mahmoud-sakr', label: 'LinkedIn', external: true },
+    { icon: Twitter, href: 'https://x.com/AbdallaSkar', label: 'Twitter', external: true },
+    { icon: Youtube, href: 'https://www.youtube.com/@Abdalla_Sakr', label: 'YouTube', external: true },
+    { icon: Facebook, href: 'https://www.facebook.com/abdall.saar?locale=ar_AR', label: 'Facebook', external: true },
     {
       icon: Mail,
-      href: "https://mail.google.com/mail/?view=cm&to=abdallaskar2000@gmail.com&su=Subject&body=Hello",
+      href: 'mailto:abdalla.sakr.me@gmail.com',
       label: 'Email',
-      isMail: true // optional flag
+      external: false
     }
   ]
 
   return (
-    <section id="contact" className="py-20 bg-black">
+    <section id="contact" className="py-20 bg-gray-900">
       <Toaster position="top-right" reverseOrder={false} /> {/* Toast container */}
       <div className="max-w-7xl mx-auto px-6">
         {/* Title */}
@@ -94,7 +94,7 @@ export function ContactSection() {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl text-white mb-6">Get In Touch</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-purple-400 to-pink-400 mx-auto"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-emerald-400 to-blue-400 mx-auto"></div>
           <p className="text-gray-400 mt-6 max-w-2xl mx-auto">
             I'm always interested in new opportunities and exciting projects.
             Let's discuss how we can collaborate!
@@ -109,7 +109,7 @@ export function ContactSection() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <Card className="p-8 bg-gray-900/50 border-white/10">
+            <Card className="p-8 bg-black/50 border-white/10">
               <h3 className="text-2xl text-white mb-6">Send me a message</h3>
               <form ref={formRef} onSubmit={sendEmail}>
                 <div className="grid md:grid-cols-2 gap-4">
@@ -178,9 +178,9 @@ export function ContactSection() {
             <div>
               <h3 className="text-2xl text-white mb-6">Let's connect</h3>
               <p className="text-gray-400 leading-relaxed mb-8">
-                I'm currently open to freelance projects and full-time roles.
-                Whether you want to discuss a collaboration or simply chat about technology,
-                I'd love to connect with you.
+                I'm always open to impactful engineering opportunities, technical collaborations,
+                and freelance consulting. Whether you want to discuss system architecture, a new
+                project, or simply chat about technology, I'd love to connect with you.
               </p>
             </div>
 
@@ -193,7 +193,7 @@ export function ContactSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1, duration: 0.6 }}
                   viewport={{ once: true }}
-                  className="flex items-center space-x-4 p-4 bg-gray-900/50 rounded-lg border border-white/10 hover:border-emerald-500/50 transition-all duration-300 group"
+                  className="flex items-center space-x-4 p-4 bg-black/50 rounded-lg border border-white/10 hover:border-emerald-500/50 transition-all duration-300 group"
                 >
                   <div className="w-12 h-12 bg-emerald-500/20 rounded-lg flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500/30 transition-all duration-300">
                     <info.icon className="w-6 h-6" />
@@ -213,8 +213,10 @@ export function ContactSection() {
                   <motion.a
                     key={social.label}
                     href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    title={social.label}
+                    target={social.external ? '_blank' : undefined}
+                    rel={social.external ? 'noopener noreferrer' : undefined}
                     initial={{ opacity: 0, scale: 0 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     transition={{ delay: index * 0.1, duration: 0.3 }}

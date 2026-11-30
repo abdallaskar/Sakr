@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion' // Updated to use 'framer-motion' as 'motion/react' seems to be a typo
+import { motion } from 'motion/react'
 import { Button } from './ui/button'
 import { ArrowDown, Github, Linkedin, Mail, Youtube } from 'lucide-react'
 
@@ -52,18 +52,19 @@ export function HeroSection() {
           <div className="text-2xl md:text-4xl text-gray-300 mb-8">
             I'm a{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-400">
-              MERN Stack Developer
+              Software Engineer
             </span>{' '}
             specializing in{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
-              Modern Web Applications
+              MERN Stack & Java Spring Boot
             </span>
           </div>
 
           <p className="text-gray-400 text-lg max-w-2xl">
-            I build responsive, user-focused applications using React, Node.js,
-            Express, and MongoDB. Passionate about clean code, scalability, and
-            creating real-world solutions.
+            I build scalable, user-focused web applications and enterprise
+            RESTful APIs using React, TypeScript, Node.js, Express, Java, and
+            Spring Boot. Passionate about software architecture, clean code, and
+            delivering real-world solutions.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center md:items-start gap-6">
@@ -76,26 +77,30 @@ export function HeroSection() {
 
             <div className="flex items-center space-x-4">
               {[
-                { icon: Github, href: 'https://github.com/abdallaskar' },
-                { icon: Linkedin, href: 'https://linkedin.com/in/abdalla-mahmoud' },
-                { icon: Youtube, href: 'https://www.youtube.com/@Abdalla_Sakr' },
+                { icon: Github, href: 'https://github.com/abdallaskar', label: 'GitHub', external: true },
+                { icon: Linkedin, href: 'https://www.linkedin.com/in/abdalla-mahmoud-sakr', label: 'LinkedIn', external: true },
+                { icon: Youtube, href: 'https://www.youtube.com/@Abdalla_Sakr', label: 'YouTube', external: true },
                 {
                   icon: Mail,
-                  href:
-                    'https://mail.google.com/mail/?view=cm&to=abdallaskar2000@gmail.com&su=Subject&body=Hello',
+                  href: 'mailto:abdalla.sakr.me@gmail.com',
+                  label: 'Email',
+                  external: false,
                 },
                 {
                   icon: ArrowDown,
                   href:
-                    'https://drive.google.com/file/d/1Z--6LJtX2S90POn0ZpxdRLi3-cl-j3eA/view?usp=sharing',
-                  // 'https://drive.google.com/uc?export=download&id=1x9JqI54E4VDusbk7VOEeMEIg93ZH4UGI',
+                    'https://drive.google.com/file/d/1QrsBhc1Wcdjj1pXFzHsF_6vWNArhO2mW/view?usp=sharing',
+                  label: 'Download CV',
+                  external: true,
                 },
-              ].map(({ icon: Icon, href }, index) => (
+              ].map(({ icon: Icon, href, label, external }, index) => (
                 <motion.a
-                  key={index}
+                  key={label}
                   href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
                   initial={{ opacity: 0, scale: 0 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 1.2 + index * 0.1 }}
