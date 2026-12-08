@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://sakr-portfolio.vercel.app/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://sakr-portfolio.vercel.app/preview.png</image:loc>
+      <image:title>Abdalla Mahmoud Sakr (Abdallah Sakr) – Software Engineer Portfolio</image:title>
+      <image:caption>Software Engineer and Systems &amp; Computer Engineer (Al-Azhar University) specializing in Java Spring Boot and MERN Stack.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://sakr-portfolio.vercel.app/pro.jpg</image:loc>
+      <image:title>Abdalla Mahmoud Sakr Portrait</image:title>
+      <image:caption>Portrait of Abdalla Mahmoud Sakr (Abdallah Sakr), Software Engineer.</image:caption>
+    </image:image>
+  </url>
+</urlset>
